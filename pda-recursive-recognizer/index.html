@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDA-Lab — Recursive Structure Recognition Using Pushdown Automata</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">δ</div>
+        <div>
+          <h1>PDA-Lab</h1>
+          <p class="subtitle">Recursive Structure Recognition Using Pushdown Automata</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary">
+        <button class="nav-tab active" data-tab="simulator">Simulator</button>
+        <button class="nav-tab" data-tab="model">Formal Model &amp; CFG</button>
+        <button class="nav-tab" data-tab="tests">Test Suite</button>
+        <button class="nav-tab" data-tab="docs">Docs &amp; Viva Guide</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== SIMULATOR TAB ==================== -->
+    <section id="tab-simulator" class="tab-panel active">
+      <!-- Language Selector -->
+      <div class="profile-bar" role="tablist" aria-label="PDA Language Profiles" id="profile-selector"></div>
+
+      <!-- Input Control Card -->
+      <div class="card control-card">
+        <div class="control-top">
+          <div class="input-group">
+            <label for="input-string" class="input-label">
+              Input String
+              <span id="automaton-badge" class="pill pill-dpda">DPDA</span>
+              <span id="language-formula" class="mono-inline"></span>
+            </label>
+            <div class="input-row">
+              <input
+                type="text"
+                id="input-string"
+                class="text-input mono"
+                spellcheck="false"
+                autocomplete="off"
+                placeholder="Enter input string to recognize..."
+              />
+              <button id="btn-run" class="btn btn-primary">Analyze</button>
+              <button id="btn-clear" class="btn btn-ghost">Clear</button>
+            </div>
+            <div id="token-error-banner" class="inline-alert hidden" role="alert"></div>
+          </div>
+
+          <div class="options-col">
+            <label class="toggle-wrap hidden" id="ignore-non-delim-wrap">
+              <input type="checkbox" id="toggle-ignore-non-delim" checked />
+              <span>Ignore non-bracket chars (code mode)</span>
+            </label>
+            <div class="samples-wrap">
+              <span class="samples-label">Samples:</span>
+              <div id="sample-chips" class="chips-row"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playback Toolbar -->
+        <div class="playback-bar">
+          <div class="playback-buttons">
+            <button id="btn-reset" class="btn btn-sm" title="Reset to Step 0">|&laquo; Reset</button>
+            <button id="btn-prev" class="btn btn-sm" title="Previous Step (Left Arrow)">&lsaquo; Prev</button>
+            <button id="btn-play" class="btn btn-sm btn-accent" title="Play / Pause (Space)">&#9654; Play</button>
+            <button id="btn-next" class="btn btn-sm" title="Next Step (Right Arrow)">Next &rsaquo;</button>
+            <button id="btn-end" class="btn btn-sm" title="Jump to Final Step">End &raquo;|</button>
+          </div>
+
+          <div class="speed-control">
+            <label for="speed-range">Speed</label>
+            <input type="range" id="speed-range" min="150" max="1500" step="50" value="650" />
+            <span id="speed-label" class="mono-sm">650ms</span>
+          </div>
+
+          <div class="status-cluster">
+            <span id="step-counter" class="step-pill mono">Step 0 / 0</span>
+            <span id="verdict-badge" class="verdict verdict-ready">READY</span>
+          </div>
+        </div>
+
+        <div class="keyboard-hint">
+          Shortcuts: <kbd>Space</kbd> Play/Pause &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> Step &middot; <kbd>Home</kbd>/<kbd>End</kbd> Jump &middot; Click any row in the Execution Trace to inspect it.
+        </div>
+      </div>
+
+      <!-- Input Tape -->
+      <div class="card tape-card">
+        <div class="card-header-compact">
+          <h2>Input Tape &amp; Read Head <span class="muted-small">(Lexed by Regular Expressions / Finite Automata)</span></h2>
+          <div class="tape-meta" id="tape-meta"></div>
+        </div>
+        <div id="input-tape" class="tape-container" aria-label="Input Tape"></div>
+      </div>
+
+      <!-- Verdict Summary Banner -->
+      <div id="verdict-banner" class="verdict-banner hidden" role="status">
+        <div class="verdict-banner-title" id="verdict-banner-title"></div>
+        <div class="verdict-banner-detail" id="verdict-banner-detail"></div>
+        <div class="verdict-stats" id="verdict-stats"></div>
+      </div>
+
+      <!-- Main 3-Column Visual Stage -->
+      <div class="stage-grid">
+        <!-- State Diagram -->
+        <div class="card stage-card stage-diagram">
+          <div class="card-header-compact">
+            <h2>PDA State Transition Diagram</h2>
+            <span id="current-state-pill" class="pill pill-state mono">q₀</span>
+          </div>
+          <div id="state-diagram" class="svg-container"></div>
+          <div class="diagram-legend">
+            <span><i class="dot dot-active"></i> Active state</span>
+            <span><i class="dot dot-accept"></i> Accepting state (F)</span>
+            <span><i class="dot dot-trans"></i> Active transition</span>
+          </div>
+        </div>
+
+        <!-- Stack Visualizer -->
+        <div class="card stage-card stage-stack">
+          <div class="card-header-compact">
+            <h2>LIFO Stack Memory</h2>
+            <span id="stack-depth-pill" class="pill pill-neutral mono">Depth: 1</span>
+          </div>
+          <div class="stack-stage">
+            <div id="stack-container" class="stack-box" aria-label="PDA Stack"></div>
+          </div>
+          <div class="stack-metrics">
+            <div><span class="metric-label">Top Symbol</span><strong id="stack-top-val" class="mono">Z₀</strong></div>
+            <div><span class="metric-label">Max Depth</span><strong id="stack-max-val" class="mono">1</strong></div>
+            <div><span class="metric-label">Operation</span><strong id="stack-op-val" class="mono">INIT</strong></div>
+          </div>
+        </div>
+
+        <!-- Step Detail & ID -->
+        <div class="card stage-card stage-inspector">
+          <div class="card-header-compact">
+            <h2>Instantaneous Description (ID)</h2>
+            <span id="rule-id-pill" class="pill pill-rule mono">INIT</span>
+          </div>
+
+          <div class="id-box mono" id="id-display">(q₀, ε, Z₀)</div>
+
+          <div class="transition-card" id="active-rule-box">
+            <div class="field-label">Transition Applied (&delta;)</div>
+            <div id="active-rule-formula" class="rule-formula mono">—</div>
+          </div>
+
+          <div class="explain-box">
+            <div class="field-label">Step Explanation</div>
+            <p id="step-explanation">Enter a string and click Analyze to trace the Pushdown Automaton step by step.</p>
+          </div>
+
+          <div id="npda-panel" class="npda-panel hidden">
+            <div class="field-label">NPDA Branch Exploration</div>
+            <p id="npda-summary" class="muted-small"></p>
+            <div id="npda-branches" class="branch-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower Insights Tabs -->
+      <div class="card insights-card">
+        <div class="subtab-bar" role="tablist" aria-label="Execution Insights">
+          <button class="subtab active" data-subtab="trace">Execution Trace</button>
+          <button class="subtab" data-subtab="tree">Parse / Nesting Tree</button>
+          <button class="subtab" data-subtab="cfg">CFG Derivation</button>
+          <button class="subtab" data-subtab="delta">Transition Table (&delta;)</button>
+          <button class="subtab" data-subtab="why-pda">Why FA / Regex Fails</button>
+        </div>
+
+        <div id="subtab-trace" class="subtab-panel active">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>State</th>
+                  <th>Input Read</th>
+                  <th>Remaining Input</th>
+                  <th>Stack (Top &rarr; Bottom)</th>
+                  <th>Operation</th>
+                  <th>Rule</th>
+                </tr>
+              </thead>
+              <tbody id="trace-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="subtab-tree" class="subtab-panel">
+          <p class="panel-note" id="tree-note">Hierarchical nesting structure reconstructed from stack push/pop events.</p>
+          <div id="parse-tree-container" class="tree-container"></div>
+        </div>
+
+        <div id="subtab-cfg" class="subtab-panel">
+          <div class="cfg-layout">
+            <div>
+              <h3>Context-Free Grammar (CFG)</h3>
+              <pre id="sim-cfg-box" class="code-box mono"></pre>
+            </div>
+            <div>
+              <h3>Leftmost Derivation for Current Input</h3>
+              <div id="derivation-list" class="derivation-list mono"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-delta" class="subtab-panel">
+          <p class="panel-note">Highlighted row indicates the transition rule fired at the current step.</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Current State</th>
+                  <th>Input</th>
+                  <th>Stack Top</th>
+                  <th>Next State</th>
+                  <th>Stack Push (Top Left)</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody id="sim-delta-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="subtab-why-pda" class="subtab-panel">
+          <div id="why-pda-content" class="prose-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FORMAL MODEL TAB ==================== -->
+    <section id="tab-model" class="tab-panel">
+      <div class="card prose-card">
+        <h2>Problem Statement &amp; Objectives</h2>
+        <p>
+          Many computing structures—programming language blocks, nested brackets, arithmetic expressions, HTML/XML documents,
+          and recursive grammars—contain <strong>arbitrarily deep recursive nesting</strong>. Finite Automata (DFA/NFA) and pure
+          Regular Expressions have only a finite number of states and therefore cannot count unbounded nesting depth
+          (as proven by the Pumping Lemma for Regular Languages).
+        </p>
+        <p>
+          This application solves that limitation by implementing genuine <strong>Pushdown Automata (PDA)</strong> in pure
+          HTML, CSS, and JavaScript—combining a <strong>Regular Expression / FA lexical scanner</strong> with an unbounded
+          <strong>LIFO stack</strong> to validate recursive languages, visualize instantaneous descriptions, compare DPDA vs. NPDA
+          execution, and reconstruct parse trees and CFG derivations.
+        </p>
+        <div class="grid-3 objectives-grid">
+          <div class="mini-card">
+            <h3>1. Formal 7-Tuple Engine</h3>
+            <p>Directly executes M = (Q, &Sigma;, &Gamma;, &delta;, q₀, Z₀, F) with explicit push, pop, replace, and &epsilon;-transitions.</p>
+          </div>
+          <div class="mini-card">
+            <h3>2. DPDA &amp; NPDA Support</h3>
+            <p>Handles deterministic syntax parsers as well as non-deterministic branching via BFS configuration search (ww<sup>R</sup>).</p>
+          </div>
+          <div class="mini-card">
+            <h3>3. Chomsky Hierarchy Bridge</h3>
+            <p>Uses Regex (Type 3) for tokenization and PDA + CFG (Type 2) for recursive parsing—mirroring real compilers.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card prose-card">
+        <div class="card-header-compact">
+          <h2>Formal 7-Tuple Specification — <span id="model-profile-name"></span></h2>
+          <span id="model-automaton-badge" class="pill pill-dpda">DPDA</span>
+        </div>
+        <p class="muted-small">Switch language profiles on the Simulator tab to inspect any of the 5 formal machines.</p>
+        <div id="tuple-grid" class="tuple-grid"></div>
+        <h3 style="margin-top: 1.25rem;">Acceptance Condition</h3>
+        <p id="model-acceptance-desc"></p>
+        <h3 style="margin-top: 1.25rem;">Equivalent Context-Free Grammar (CFG)</h3>
+        <pre id="model-cfg-box" class="code-box mono"></pre>
+        <h3 style="margin-top: 1.25rem;">Complete Transition Function (&delta;)</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rule</th>
+                <th>State</th>
+                <th>Input</th>
+                <th>Stack Top</th>
+                <th>Next State</th>
+                <th>Push String</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="model-delta-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card prose-card">
+        <h2>Chomsky Hierarchy Comparison</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Finite Automaton (DFA/NFA)</th>
+                <th>Pushdown Automaton (PDA)</th>
+                <th>Role in PDA-Lab</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chomsky Type</td>
+                <td>Type 3 — Regular</td>
+                <td>Type 2 — Context-Free</td>
+                <td>Type 3 feeds Type 2</td>
+              </tr>
+              <tr>
+                <td>Memory Model</td>
+                <td>Finite states only</td>
+                <td>Finite states + Unbounded LIFO Stack</td>
+                <td>Tracks arbitrary recursion</td>
+              </tr>
+              <tr>
+                <td>DPDA vs NPDA Power</td>
+                <td>DFA &equiv; NFA</td>
+                <td>NPDA &gt; DPDA (strictly more powerful)</td>
+                <td>Brackets/Expr/HTML/aⁿbⁿ = DPDA; ww<sup>R</sup> = NPDA</td>
+              </tr>
+              <tr>
+                <td>Examples</td>
+                <td>Identifiers, numbers, HTML tag names</td>
+                <td><code>((a+b)*c)</code>, <code>&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;</code>, <code>aⁿbⁿ</code>, <code>ww<sup>R</sup></code></td>
+                <td>Both demonstrated live</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TEST SUITE TAB ==================== -->
+    <section id="tab-tests" class="tab-panel">
+      <div class="card">
+        <div class="card-header-compact">
+          <div>
+            <h2>Automated Test Case Verification Suite</h2>
+            <p class="muted-small">Runs the actual PDA simulation engine against valid, invalid, and edge-case inputs across all 5 language profiles.</p>
+          </div>
+          <div class="test-actions">
+            <select id="test-filter" class="select-input" aria-label="Filter test cases by profile">
+              <option value="all">All Profiles</option>
+            </select>
+            <button id="btn-run-all-tests" class="btn btn-primary">Run All Tests</button>
+          </div>
+        </div>
+
+        <div id="test-summary" class="test-summary hidden"></div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Profile</th>
+                <th>Input</th>
+                <th>Category</th>
+                <th>Expected</th>
+                <th>Actual</th>
+                <th>Steps / Max Stack</th>
+                <th>Result</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DOCS & VIVA GUIDE TAB ==================== -->
+    <section id="tab-docs" class="tab-panel">
+      <div class="card prose-card">
+        <h2>System Architecture &amp; Implementation</h2>
+        <p>
+          The application is built purely with vanilla <strong>HTML5, CSS3, and ES6 JavaScript</strong>—no external frameworks,
+          no JFLAP, and no backend required. It opens directly in any modern browser and works fully offline.
+        </p>
+        <div class="arch-flow">
+          <div class="arch-box"><strong>1. Input String</strong><span>User input or test case</span></div>
+          <div class="arch-arrow">&rarr;</div>
+          <div class="arch-box"><strong>2. Regex Tokenizer</strong><span><code>js/tokenizers.js</code><br/>(Type 3 / FA)</span></div>
+          <div class="arch-arrow">&rarr;</div>
+          <div class="arch-box"><strong>3. PDA Engine</strong><span><code>js/pda-engine.js</code><br/>(DPDA / NPDA)</span></div>
+          <div class="arch-arrow">&rarr;</div>
+          <div class="arch-box"><strong>4. Visualizers</strong><span><code>js/visualizers.js</code><br/>(SVG Graph, Stack, Tree)</span></div>
+        </div>
+
+        <h3>Source File Responsibilities</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Responsibility</th>
+                <th>Core Concepts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>index.html</code></td>
+                <td>Accessible semantic layout and tab views</td>
+                <td>UI structure, Simulator / Model / Tests / Docs</td>
+              </tr>
+              <tr>
+                <td><code>css/style.css</code></td>
+                <td>Responsive light-mode design system and animations</td>
+                <td>CSS Grid, stack animations, visual hierarchy</td>
+              </tr>
+              <tr>
+                <td><code>js/tokenizers.js</code></td>
+                <td>Lexical scanners using regular expressions</td>
+                <td>Regular languages, token classification</td>
+              </tr>
+              <tr>
+                <td><code>js/pda-definitions.js</code></td>
+                <td>Formal 7-tuple definitions, CFGs, rules &amp; SVG layouts</td>
+                <td>Q, &Sigma;, &Gamma;, &delta;, q₀, Z₀, F for 5 machines</td>
+              </tr>
+              <tr>
+                <td><code>js/pda-engine.js</code></td>
+                <td>Deterministic &amp; Non-deterministic execution engine</td>
+                <td>IDs, LIFO stack, BFS branching, Parse tree, CFG derivation</td>
+              </tr>
+              <tr>
+                <td><code>js/test-cases.js</code></td>
+                <td>Curated valid, invalid, and boundary test cases</td>
+                <td>Empirical verification across all 5 languages</td>
+              </tr>
+              <tr>
+                <td><code>js/visualizers.js</code></td>
+                <td>SVG state diagram, tape, stack, and parse tree renderers</td>
+                <td>Interactive step-by-step state visualization</td>
+              </tr>
+              <tr>
+                <td><code>js/app.js</code></td>
+                <td>Event orchestration, playback timer, test runner, shortcuts</td>
+                <td>MVC-style separation between engine and UI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card prose-card">
+        <h2>Core Algorithms (Explained Simply for Both Team Members)</h2>
+        <h3>1. DPDA Execution Algorithm</h3>
+        <ol>
+          <li>Initialize configuration: <code>state = q0</code>, <code>index = 0</code>, <code>stack = [Z0]</code>.</li>
+          <li>At each step, inspect current <code>(state, currentInputSymbol, stackTop)</code>.</li>
+          <li>Look up a matching rule in <code>&delta;</code> (checking exact input match first, then <code>&epsilon;</code>-transition if no input symbol matches or end-of-input is reached).</li>
+          <li>Pop the top symbol of the stack and push the replacement symbols in reverse order so the leftmost symbol becomes the new top.</li>
+          <li>Record the Instantaneous Description <code>(q, remainingInput, stack)</code> and rule ID for step-by-step replay.</li>
+          <li>Repeat until an accepting state in <code>F</code> is reached with all input consumed, or no valid transition exists (reject).</li>
+        </ol>
+
+        <h3>2. NPDA Execution Algorithm (for Even Palindrome <code>ww<sup>R</sup></code>)</h3>
+        <p>
+          Because a PDA does not know where the midpoint of <code>ww<sup>R</sup></code> occurs in advance, it uses an
+          <code>&epsilon;</code>-transition from <code>q₀</code> to <code>q₁</code> at every position to <em>guess</em> the midpoint.
+          Our engine explores configurations using <strong>Breadth-First Search (BFS)</strong> over
+          <code>(state, index, stack)</code> with a visited-set and safety step cap:
+        </p>
+        <ul>
+          <li>If any branch reaches <code>q_accept</code> with <code>index === tokens.length</code> and <code>stack === [Z₀]</code>, the string is <strong>ACCEPTED</strong> and we display that exact winning path alongside the other branches explored.</li>
+          <li>If all reachable branches terminate without accepting, the string is <strong>REJECTED</strong> and we display the deepest explored branch so the user sees how far the machine got.</li>
+        </ul>
+
+        <h3>3. Time &amp; Space Complexity</h3>
+        <ul>
+          <li><strong>DPDA modes (Brackets, Arithmetic, HTML Tags, aⁿbⁿ):</strong> <code>O(n)</code> time and <code>O(n)</code> stack space for an input of <code>n</code> tokens.</li>
+          <li><strong>NPDA mode (ww<sup>R</sup>):</strong> Worst-case explores up to <code>O(n²)</code> configurations in our bounded BFS (because there are at most <code>n+1</code> midpoint guesses and each branch scans at most <code>n</code> characters).</li>
+        </ul>
+      </div>
+
+      <div class="card prose-card">
+        <h2>Team Explanation Split &amp; Faculty Viva Q&amp;A</h2>
+        <div class="grid-2" style="margin-bottom: 1rem;">
+          <div class="mini-card">
+            <h3>Member 1 Focus (Theory &amp; Engine)</h3>
+            <p>7-tuple definitions, CFG grammars, DPDA vs NPDA, Pumping Lemma justification, <code>js/pda-definitions.js</code>, and <code>js/pda-engine.js</code>.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Member 2 Focus (Lexing, UI &amp; Testing)</h3>
+            <p>Regex tokenization, SVG state graph &amp; stack visualization, parse tree rendering, <code>js/tokenizers.js</code>, <code>js/visualizers.js</code>, and <code>js/test-cases.js</code>.</p>
+          </div>
+        </div>
+        <p class="muted-small" style="margin-bottom: 0.75rem;"><em>Note: Both members are responsible for understanding the entire codebase end-to-end.</em></p>
+
+        <div class="qa-list">
+          <details open>
+            <summary>Q1. Why can't we solve nested brackets or HTML tag validation with Regular Expressions alone?</summary>
+            <p>By the Pumping Lemma for Regular Languages, any DFA has a finite number of states <em>p</em>. Given an input like <code>(<sup>p</sup>)<sup>p</sup></code>, the DFA must revisit a state while reading the opening brackets, so pumping that loop creates mismatched counts like <code>(<sup>p+k</sup>)<sup>p</sup></code>. A PDA adds an unbounded LIFO stack to count nesting depth arbitrarily.</p>
+          </details>
+          <details>
+            <summary>Q2. What is the difference between Acceptance by Final State and Acceptance by Empty Stack?</summary>
+            <p>In Acceptance by Final State, the machine accepts if it ends in a state <code>q &isin; F</code> after reading all input. In Acceptance by Empty Stack, it accepts when the stack becomes completely empty. Both models are equivalent in expressive power. Here, every machine accepts in <code>q_accept</code> after verifying stack sentinel <code>Z₀</code> is back on top (meaning all pushed symbols were cleanly popped).</p>
+          </details>
+          <details>
+            <summary>Q3. How does your application handle non-determinism in JavaScript (which is deterministic)?</summary>
+            <p>We simulate non-determinism using BFS (state-space search) over configuration tuples <code>(state, index, stack)</code>. Whenever multiple transitions match—such as pushing vs. guessing the midpoint via <code>&epsilon;</code> in <code>ww<sup>R</sup></code>—all valid successor branches are enqueued and explored until an accepting configuration is found or all branches fail.</p>
+          </details>
+          <details>
+            <summary>Q4. Why do you use Regular Expressions in the tokenizer if Regex can't parse recursion?</summary>
+            <p>That mirrors real-world compilers! Lexical analysis (identifying numbers, identifiers, operators, or tag names) is a <strong>regular</strong> task suited to Type 3 automata/regex. Structural nesting (matching parentheses, expression precedence, or opening/closing tags) is <strong>context-free</strong> and handled by the Type 2 PDA stack.</p>
+          </details>
+          <details>
+            <summary>Q5. Why is <code>ww<sup>R</sup></code> strictly harder than <code>aⁿbⁿ</code> for a PDA?</summary>
+            <p>In <code>aⁿbⁿ</code>, the transition from <code>a</code> to <code>b</code> unambiguously marks the midpoint, so a <strong>DPDA</strong> suffices. In <code>ww<sup>R</sup></code>, there is no center marker, so the PDA must non-deterministically guess where <code>w</code> ends and <code>w<sup>R</sup></code> begins. In fact, <code>{ww<sup>R</sup>}</code> cannot be accepted by any DPDA—it proves NPDA &gt; DPDA.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PDA-Lab &middot; Theory of Computation Assignment 2 (Group of 2)</span>
+      <span>Built with pure HTML, CSS &amp; JavaScript &middot; Zero external dependencies &middot; Non-JFLAP implementation</span>
+    </div>
+  </footer>
+
+  <script src="js/tokenizers.js"></script>
+  <script src="js/pda-definitions.js"></script>
+  <script src="js/pda-engine.js"></script>
+  <script src="js/test-cases.js"></script>
+  <script src="js/visualizers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
