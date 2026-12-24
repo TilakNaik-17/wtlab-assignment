@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Tilak naik</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">TN</span>
+        <span>Tilak naik</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html" class="active">Resume</a></li>
+        <li><a href="biodata.html">Bio-Data</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="btn btn-outline">Dark Mode</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-toolbar">
+      <div>
+        <h1>Curriculum Vitae / Resume</h1>
+        <p class="muted">Updated Academic &amp; Technical Profile</p>
+      </div>
+      <div class="no-print">
+        <button type="button" id="printPageBtn" class="btn btn-primary">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- Resume Header Card -->
+    <section class="card">
+      <h2>Tilak naik</h2>
+      <p class="muted">Aspiring Full-Stack Web Developer &bull; B.E. Computer Science &amp; Engineering</p>
+      <ul class="contact-list">
+        <li><strong>Email:</strong> <a href="ntilak321@gmail.com">ntilak321@gmail.com</a></li>
+        <li><strong>Phone:</strong> +91 7483325831</li>
+        <li><strong>Location:</strong> Bengaluru, Karnataka</li>
+        <li><strong>GitHub:</strong><a href="https://github.com/TilakNaik-17"></a> github.com/Tilaknaik-17</li>
+        <li><strong>LinkedIn:</strong><a href="https://www.linkedin.com/in/tilak-naik-15a482393/"></a> linkedin.com/in/tilaknaik</li>
+      </ul>
+    </section>
+
+    <!-- Career Objective -->
+    <section class="card">
+      <h2 class="section-title">Career Objective</h2>
+      <p>
+        To secure a challenging entry-level Software Developer position where I can apply my knowledge
+        of modern web technologies (HTML5, CSS3, JavaScript, jQuery, PHP, and SQL) to build reliable,
+        user-centered applications while continuously growing with the organization.
+      </p>
+    </section>
+
+    <!-- Education -->
+    <section class="card">
+      <h2 class="section-title">Education</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Degree / Examination</th>
+              <th>Institution</th>
+              <th>Board / University</th>
+              <th>Year</th>
+              <th>Score / CGPA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B.E. in Computer Science &amp; Engineering</td>
+              <td>Bangalore Institute of Technology</td>
+              <td>VTU, Belagavi</td>
+              <td><time datetime="2025">2025</time> &ndash; <time datetime="2027">2028</time></td>
+              <td>7.5 CGPA</td>
+            </tr>
+            <tr>
+              <td>Diploma in computer science and Engineering</td>
+              <td>Shree Vidhyadhiraj Polytechnic,kumta</td>
+              
+              <td><time datetime="2025">2025</time></td>
+              <td>9.5</td>
+            </tr>
+            <tr>
+              <td>Class X (Secondary)</td>
+              <td>Govt Highschool Jalavalakarki</td>
+              <td>State Board of karnataka</td>
+              <td><time datetime="2021">2021</time></td>
+              <td>92.0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Technical Skills with Interactive Filter -->
+    <section class="card">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="filter-bar no-print" role="group" aria-label="Filter skills by category">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+        <button type="button" class="filter-btn" data-filter="backend">Backend &amp; DB</button>
+        <button type="button" class="filter-btn" data-filter="tools">Tools &amp; Languages</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-item" data-category="frontend">
+          <div class="skill-header"><span>HTML5 &amp; Semantic Markup</span><span>95%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 95%;"></div></div>
+        </div>
+        <div class="skill-item" data-category="frontend">
+          <div class="skill-header"><span>CSS3 / Flexbox / Grid</span><span>95%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 95%;"></div></div>
+        </div>
+        <div class="skill-item" data-category="frontend">
+          <div class="skill-header"><span>JavaScript &amp; jQuery</span><span>88%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 88%;"></div></div>
+        </div>
+        <div class="skill-item" data-category="backend">
+          <div class="skill-header"><span>Spring boot</span><span>85%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="skill-item" data-category="backend">
+          <div class="skill-header"><span>MySQL &amp; Database Design</span><span>90%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 84%;"></div></div>
+        </div>
+        <div class="skill-item" data-category="tools">
+          <div class="skill-header"><span>Python &amp; Java</span><span>85%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 82%;"></div></div>
+        </div>
+        <div class="skill-item" data-category="tools">
+          <div class="skill-header"><span>Git &amp; GitHub</span><span>95%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 87%;"></div></div>
+        </div>
+        <div class="skill-item" data-category="backend">
+          <div class="skill-header"><span>REST APIs</span><span>80%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internship / Experience -->
+    <section class="card">
+      <h2 class="section-title">Experience</h2>
+      <article class="timeline-item">
+        <div class="timeline-head">
+          <h3>Web Development Intern &mdash; Canara Techh labs,Bargi</h3>
+          <span class="badge-date">December 2024 &ndash; May 2025</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Built responsive landing pages and interactive admission forms using HTML5, CSS3, jQuery, and PHP.</li>
+          <li>Improved client-side form validation and reduced invalid form submissions by 35%.</li>
+          <li>Collaborated with senior developers via Git workflows and weekly code reviews.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Projects -->
+    <section class="card">
+      <h2 class="section-title">Academic &amp; Personal Projects</h2>
+
+      <article class="timeline-item">
+        <div class="timeline-head">
+          <h3>Online Student Registration Portal</h3>
+          <span class="badge-date">HTML, CSS, jQuery, PHP</span>
+        </div>
+        <p class="muted">Full-stack registration portal with live validation, sanitized PHP processing, and formatted confirmation receipts.</p>
+        <button type="button" class="project-toggle no-print">Show Project Details +</button>
+        <div class="project-details" style="display: none;">
+          Implemented real-time field checks using jQuery, secure server-side sanitization with
+          <code>htmlspecialchars()</code> in PHP, and printable summary cards with CSS print rules.
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-head">
+          <h3>Campus Event &amp; Club Management System</h3>
+          <span class="badge-date">JavaScript, PHP, MySQL</span>
+        </div>
+        <p class="muted">Web platform for college clubs to publish schedules, track registrations, and generate attendance reports.</p>
+        <button type="button" class="project-toggle no-print">Show Project Details +</button>
+        <div class="project-details" style="display: none;">
+          Designed normalized MySQL tables for students, clubs, and events; built an admin dashboard
+          with dynamic filtering and CSV export support.
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-head">
+          <h3>Smart Expense Tracker</h3>
+          <span class="badge-date">HTML, CSS, JavaScript</span>
+        </div>
+        <p class="muted">Client-side budgeting application using LocalStorage for persistent expense categorization and monthly summaries.</p>
+        <button type="button" class="project-toggle no-print">Show Project Details +</button>
+        <div class="project-details" style="display: none;">
+          Built interactive category filters, instant balance recalculation, and responsive layout for mobile and desktop browsers.
+        </div>
+      </article>
+    </section>
+
+    <!-- Certifications & Achievements -->
+    <section class="grid-2">
+      <article class="card">
+        <h2 class="section-title">Certifications</h2>
+        <ul class="bullet-list">
+          <li>Responsive Web Design &mdash; freeCodeCamp</li>
+          <li>JavaScript Algorithms &amp; Data Structures &mdash; Coursera</li>
+          <li>Introduction to Springboot &amp; MySQL &mdash; Udemy</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <button type="button" id="backToTop" class="btn btn-primary" aria-label="Back to Top">&uarr; Top</button>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="currentYear"></span> Tilak naik &bull; <a href="biodata.html">View Bio-Data</a></p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio-Data | Aarav Sharma</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">AS</span>
+        <span>Aarav Sharma</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="biodata.html" class="active">Bio-Data</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="btn btn-outline">Dark Mode</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-toolbar">
+      <div>
+        <h1>Personal Bio-Data</h1>
+        <p class="muted">Formal Personal &amp; Academic Record</p>
+      </div>
+      <div class="hero-buttons no-print">
+        <button type="button" id="toggleAllSections" class="btn btn-outline">Collapse All Sections</button>
+        <button type="button" id="printPageBtn" class="btn btn-primary">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- Personal Particulars -->
+    <section class="card">
+      <h2 class="section-title">Personal Information</h2>
+      <div class="table-wrap biodata-section-body">
+        <table class="biodata-table">
+          <tbody>
+            <tr>
+              <th scope="row">Full Name</th>
+              <td>Tilak naik</td>
+            </tr>
+            <tr>
+              <th scope="row">Date of Birth</th>
+              <td><time datetime="2005-02-27">27-02-2005</time></td>
+            </tr>
+            <tr>
+              <th scope="row">Age</th>
+              <td><span id="calculatedAge" data-dob="2004-08-15">21 Years</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Gender</th>
+              <td>Male</td>
+            </tr>
+            <tr>
+              <th scope="row">Nationality</th>
+              <td>Indian</td>
+            </tr>
+            <tr>
+              <th scope="row">Marital Status</th>
+              <td>Single</td>
+            </tr>
+            <tr>
+              <th scope="row">Languages Known</th>
+              <td>English, Hindi, Kannada</td>
+            </tr>
+            <tr>
+              <th scope="row">Hobbies &amp; Interests</th>
+              <td>Video editing, Cricket, Photography</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Family Details -->
+    <section class="card">
+      <h2 class="section-title">Family Background</h2>
+      <div class="table-wrap biodata-section-body">
+        <table class="biodata-table">
+          <tbody>
+            <tr>
+              <th scope="row">Father's Name</th>
+              <td>Satish naik</td>
+            </tr>
+            <tr>
+              <th scope="row">Father's Occupation</th>
+              <td>Farmer</td>
+            </tr>
+            <tr>
+              <th scope="row">Mother's Name</th>
+              <td>Kusuma naik</td>
+            </tr>
+            <tr>
+              <th scope="row">Mother's Occupation</th>
+              <td>House wife</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Contact & Address -->
+    <section class="card">
+      <h2 class="section-title">Contact &amp; Address Details</h2>
+      <div class="table-wrap biodata-section-body">
+        <table class="biodata-table">
+          <tbody>
+            <tr>
+              <th scope="row">Email Address</th>
+              <td><a href="mailto:aarav.sharma@example.com">ntilak321@gmail.com</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Mobile Number</th>
+              <td>+91 7483325831</td>
+            </tr>
+            <tr>
+              <th scope="row">Present Address</th>
+              <td>
+                <address>
+                   4th Cross,thyagaraj nagara,<br />
+                  Bengaluru, Karnataka &ndash; 560004
+                </address>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Permanent Address</th>
+              <td>
+                <address>
+                  Jalavalli,Honnavara,Uttarakannada<br />
+                 
+                </address>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Academic Record -->
+    <section class="card">
+      <h2 class="section-title">Educational Qualifications</h2>
+      <div class="table-wrap biodata-section-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Qualification</th>
+              <th>School / College</th>
+              <th>University / Board</th>
+              <th>Year of Passing</th>
+              <th>Percentage / CGPA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B.E. (Computer Science)</td>
+              <td>Bangalore Institute of Technology</td>
+              <td>VTU</td>
+              <td>2028 (Pursuing)</td>
+              <td>7.5 CGPA</td>
+            </tr>
+            <tr>
+              <td>Diploma in computer science and enginering</td>
+              <td>Shree Vidhyadhiraj Polytechnic,kumta</td>
+               <td>Department of technical education</td>
+              <td>2025</td>
+              <td>9.5</td>
+            </tr>
+            <tr>
+              <td>Class X</td>
+              <td>Govt. Highschool Jalavalakarki</td>
+              <td>State Board of karnataka</td>
+              <td>2021</td>
+              <td>92.0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Declaration -->
+    <section class="card">
+      <h2 class="section-title">Declaration</h2>
+      <div class="declaration-box biodata-section-body">
+        <p>
+          I hereby declare that all the information furnished above is true, complete, and correct
+          to the best of my knowledge and belief.
+        </p>
+        <div class="signature-row">
+          <div>
+            Place: Bengaluru<br />
+            Date: <time datetime="2026-12-15">15 December 2026</time>
+          </div>
+          <div>
+            (Tilak naik)<br />
+            <span class="muted" style="font-weight: 400;">Signature</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="backToTop" class="btn btn-primary" aria-label="Back to Top">&uarr; Top</button>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="currentYear"></span> Tilak naik &bull; <a href="resume.html">View Resume</a></p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

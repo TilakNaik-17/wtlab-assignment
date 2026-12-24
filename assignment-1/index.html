@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tilak Naik | Portfolio, Resume &amp; Bio-Data</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="index.html" class="brand">
+        
+        <span>Tilak Naik</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="biodata.html">Bio-Data</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="btn btn-outline">Dark Mode</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="avatar-circle" aria-hidden="true">TN</div>
+      <div>
+        <span class="hero-tag">Computer Science &amp; Engineering Student</span>
+        <h1>Tilak naik</h1>
+        <p>
+          Third-year B.E. Computer Science student passionate about full-stack web development,
+          clean user interfaces, and scalable backend architectures. Explore my structured
+          academic resume and personal bio-data using the links below.
+        </p>
+        <div class="hero-buttons">
+          <a href="resume.html" class="btn btn-primary">View Resume</a>
+          <a href="biodata.html" class="btn btn-outline">View Bio-Data</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3" aria-label="Profile Highlights">
+      <article class="card">
+        <h2 class="section-title">Academic Focus</h2>
+        <p class="muted">
+          Pursuing B.E. in Computer Science &amp; Engineering with a current CGPA of <strong>7.58 / 10</strong>,
+          focusing on Web Technologies, DBMS, and Cloud Computing.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">Core Tech Stack</h2>
+        <p class="muted">
+          HTML5, CSS3, JavaScript, jQuery, PHP, MySQL, React, Node.js, and Git. Experienced
+          in building responsive and accessible web applications.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">Quick Contact</h2>
+        <p class="muted">
+          Bengaluru, Karnataka<br />
+          Email: <a href="mailto:aarav.sharma@example.com">ntilak321@gmail.com</a><br />
+          Phone: +91 7483325831
+        </p>
+      </article>
+    </section>
+
+    <section class="grid-2" aria-label="Website Pages">
+      <article class="card">
+        <h2 class="section-title">Resume Page</h2>
+        <p class="muted">
+          Includes Career Objective, Academic Qualifications, Interactive Skill Filters (powered by jQuery),
+          Academic Projects with expandable technical details, Internship Experience, and Print-ready formatting.
+        </p>
+        <br />
+        <a href="resume.html" class="btn btn-primary">Open Resume &rarr;</a>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">Bio-Data Page</h2>
+        <p class="muted">
+          Presents formal personal details, dynamically calculated age via JavaScript, family background,
+          languages known, academic record table, permanent &amp; correspondence addresses, and signed declaration.
+        </p>
+        <br />
+        <a href="biodata.html" class="btn btn-primary">Open Bio-Data &rarr;</a>
+      </article>
+    </section>
+  </main>
+
+  <button type="button" id="backToTop" class="btn btn-primary" aria-label="Back to Top">&uarr; Top</button>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="currentYear"></span> Tilak naik &bull;</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
